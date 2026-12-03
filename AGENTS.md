@@ -24,6 +24,7 @@ ComfyUI负责生图和生视频，下载地址是https://github.com/Comfy-Org/Co
 
 # 本项目约束
 - OpenCode+VLM视觉大模型的智能体组合，没有执行权限，包括执行所有脚本、ComfyUI工作流。执行工作由人类代劳，人类在执行过程中可以快速学习，参与管理。
-- 模型先一律下载到`C:\Models\`，然后把用到的模型复制到`D:\ComfyUI_windows_portable\ComfyUI\models`，因为C盘是4TB固态硬盘，空间充足。
+- 模型一律直接下载到`D:\ComfyUI_windows_portable\ComfyUI\models`，按模型类型放进对应子目录（如 diffusion_models、text_encoders、vae、loras）。不要尝试使用extra_model_paths.yaml，也不要试图建立模型的软连接，直接放到目标目录最稳妥。
 - 生成图片、视频赚钱是我的副业，为了不妨碍我的主业（部分企业不允许员工有第二职业），所以在发布短视频的时候必须是个人身份，绝对不允许办理营业执照，以公司身份发布短视频。
-
+- 未经我（人类）的同意，不得擅自git commit并push代码。
+- 遇到文件名和文件内容出现错别字，应该及时提醒我（人类）。

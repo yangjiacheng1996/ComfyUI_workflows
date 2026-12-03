@@ -211,9 +211,9 @@ rem ComfyUI-Manager v4 (pip package: comfyui_manager) is enabled by --enable-man
 
 1. **人机交互唯一通道**：Manager 面板是人类安装节点、下载模型、更新环境的可视化入口。OpenCode + VLM 不替代它——OpenCode 只负责读写文件、记录经验、写报告。
 2. **执行权归人类**：`pip install` 属于“维护本机软件”，已由智能体完成；但 **ComfyUI 本体（生图/生视频）的启动、工作流运行，必须由人类亲手触发**。本次只改了启动脚本参数，没有启动过 ComfyUI。
-3. **模型落地路径**：`AGENTS.md` 规定“先下载到 `C:\Models\`，再复制到 `D:\ComfyUI_windows_portable\ComfyUI\models`”。
-   而 Manager 的 `Install Models` 会**直接下载进 `ComfyUI\models`**，与上述规定冲突。
-   **建议**：模型仍按 `AGENTS.md` 走手工流程（`C:\Models` → 复制）；Manager 的模型下载功能只用于应急。若长期使用 Manager 下载，应在 `ComfyUI\extra_model_paths.yaml` 里把 `download_model_base` 指到 `C:\Models` 之类的路径，再另行记录规则。
+3. **模型落地路径**：`AGENTS.md` 规定模型**一律直接下载到 `D:\ComfyUI_windows_portable\ComfyUI\models`**，按类型放进对应子目录；不再经过任何中转盘。
+   Manager 面板 `Install Models` 的落点也是这里，因此**图形化安装与手工下载最终位置一致**，不存在"两份模型"的问题。
+   无论哪条路径，都**不要**用 `extra_model_paths.yaml` 或软链接去改目录映射（`AGENTS.md` 已明确禁止）。
 4. **发布身份**：本项目副业以个人身份发布，不办理营业执照。此约束与工具安装无关，但涉及后续“分享工作流/联网”功能时需注意不要上传含真实身份信息的素材。
 
 ---
@@ -227,7 +227,7 @@ rem ComfyUI-Manager v4 (pip package: comfyui_manager) is enabled by --enable-man
 | `custom_nodes` 下有叫 `comfyui-manager` 的目录 | 按旧教程 clone 的残留 | **删掉该目录**；内核会主动跳过它，且新版与旧版并存会冲突 |
 | Manager 里更新自己失败 | 旧版 git 仓库残留 / 版本错位 | 本项目为 pip 安装，更新方式改为 `pip install -U comfyui_manager==<目标版本>`，不要用 Manager 的“Update”自更新 |
 | 节点安装后依赖报错 | 依赖装进了别的 Python | 确认 Manager 使用的是 `python_embeded\python.exe`（看日志里的 `** Python executable`） |
-| GitHub / HuggingFace 连接超时 | 网络 | 可设环境变量 `GITHUB_ENDPOINT`、`HF_ENDPOINT` 走镜像；或在 `config.ini` 设 `network_mode = offline` 只用本地缓存 |
+| GitHub / HuggingFace 连接超时 | 国内网络 | 先配镜像：`setx HF_ENDPOINT "https://hf-mirror.com"`（重开终端生效）。该变量同时作用于 `hf` 命令与 Manager 的模型下载（源码见 `manager_downloader.py` 第 51-53 行）。完整配置见 `reports\最适合RTX3090的各模型量化版本一览.md` 第 5.1 节；GitHub 侧可用 `GITHUB_ENDPOINT`；也可在 `config.ini` 设 `network_mode = offline` 只用本地缓存 |
 | 多客户端访问被 403 | Manager 检测到多个来源 IP | Manager 中间件会对多来源请求做拦截（`create_middleware`）；只在本机 `127.0.0.1` 单浏览器使用即可 |
 | 启动报 `Overlapped Object has pending operation...` | Windows 事件循环 | `config.ini` 设 `windows_selector_event_loop_policy = True` |
 | `SSL: CERTIFICATE_VERIFY_FAILED` | 证书链问题 | `config.ini` 设 `bypass_ssl = True`（临时） |
